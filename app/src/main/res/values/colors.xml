@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thêm các dòng này vào res/values/colors.xml (không ghi đè cả file) -->
+<resources>
+    <color name="brand">#E5432B</color>
+    <color name="bg_page">#FFFAF6</color>
+    <color name="text_primary">#2A211B</color>
+    <color name="text_secondary">#7A6E66</color>
+    <color name="status_ok">#2E7D4F</color>
+</resources>

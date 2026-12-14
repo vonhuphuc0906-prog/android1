@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">doan1</string>
+
+    <!-- Màn hình đăng nhập -->
+    <string name="login_logo_emoji">🍜</string>
+    <string name="app_title">Online Food Ordering</string>
+    <string name="login_tagline">Đặt món nhanh, giao tận nơi</string>
+    <string name="login_title">Đăng nhập</string>
+    <string name="login_button">Đăng nhập</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Mật khẩu</string>
+    <string name="login_forgot_password">Quên mật khẩu?</string>
+    <!-- Dấu ngoặc kép giữ lại khoảng trắng ở cuối -->
+    <string name="login_no_account">"Chưa có tài khoản? "</string>
+    <string name="login_register_now">Đăng ký ngay</string>
+
+    <!-- Màn hình đăng ký -->
+    <string name="register_tagline">Tạo tài khoản để bắt đầu đặt món</string>
+    <string name="register_title">Đăng ký tài khoản</string>
+    <string name="hint_full_name">Họ và tên</string>
+    <string name="register_button">Đăng ký ngay</string>
+    <string name="register_have_account">"Đã có tài khoản? "</string>
+
+    <!-- Màn hình giỏ hàng -->
+    <string name="cart_back">← Quay lại</string>
+    <string name="cart_title">Giỏ hàng của tôi</string>
+    <string name="cart_payment_label">Phương thức thanh toán</string>
+    <string name="cart_payment_cod">Tiền mặt (COD)</string>
+    <string name="cart_payment_qr">Trả trước (QR Code)</string>
+    <string name="cart_qr_hint">Quét mã QR để thanh toán trước khi đặt hàng</string>
+    <string name="cart_qr_description">Mã QR thanh toán</string>
+    <string name="cart_total_zero">Tổng tiền: 0 đ</string>
+    <string name="cart_checkout">Đặt hàng ngay</string>
+
+    <!-- Màn hình chính -->
+    <string name="home_title">🔥 Món ngon phục vụ hôm nay</string>
+    <string name="home_subtitle">Chọn món bạn thích và thêm vào giỏ</string>
+
+    <!-- Màn hình lịch sử đơn hàng -->
+    <string name="order_history_back">← Quay lại</string>
+    <string name="order_history_title">Lịch sử đơn hàng</string>
+
+    <!-- Màn hình tài khoản -->
+    <string name="profile_back">← Quay lại</string>
+    <string name="profile_title">Quản lý tài khoản</string>
+    <string name="hint_phone">Số điện thoại</string>
+    <string name="hint_address">Địa chỉ</string>
+    <string name="hint_birthday">Ngày sinh (YYYY-MM-DD)</string>
+    <string name="profile_save">Lưu thay đổi</string>
+    <string name="profile_logout">Đăng xuất</string>
+
+    <!-- Thẻ món ăn -->
+    <string name="food_order_button">Đặt</string>
+    <string name="food_default_quantity">1</string>
+    <string name="food_image_description">Ảnh món ăn</string>
+</resources>
