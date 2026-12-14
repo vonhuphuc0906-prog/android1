@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_map"          android:title="Bản đồ" />
+    <item android:id="@+id/action_search"       android:title="Tìm kiếm đồ ăn" />
+    <item android:id="@+id/action_sort_price"   android:title="Sắp xếp theo giá" />
+    <item android:id="@+id/action_order_notify" android:title="Thông báo đặt hàng" />
+    <item android:id="@+id/action_favorites"    android:title="Yêu thích" />
+</menu>
