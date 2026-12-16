@@ -5,4 +5,6 @@
     <item android:id="@+id/action_sort_price"   android:title="Sắp xếp theo giá" />
     <item android:id="@+id/action_order_notify" android:title="Thông báo đặt hàng" />
     <item android:id="@+id/action_favorites"    android:title="Yêu thích" />
+    <item android:id="@+id/action_daily"        android:title="Điểm danh nhận thưởng" />
+    <item android:id="@+id/action_vouncher"     android:title="Danh Sách Vouncher" />
 </menu>
