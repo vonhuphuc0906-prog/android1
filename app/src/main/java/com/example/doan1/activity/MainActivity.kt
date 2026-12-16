@@ -116,7 +116,7 @@ class MainActivity : AppCompatActivity() {
         if (allFoods.isNotEmpty()) refreshList()
     }
 
-    // ===== MENU 3 CHẤM (5 mục) =====
+    // ===== MENU 3 CHẤM =====
     private fun setupMoreMenu() {
         btnMore.setOnClickListener { view ->
             PopupMenu(this, view).apply {
@@ -128,6 +128,17 @@ class MainActivity : AppCompatActivity() {
                         R.id.action_sort_price -> { showSortDialog(); true }
                         R.id.action_order_notify -> { showNotificationHistory(); true }
                         R.id.action_favorites -> { toggleFavoritesView(); true }
+                        R.id.action_daily -> {
+                            DailyRewardDialog.show(this@MainActivity, currentUserId) { }
+                            true
+                        }
+                        R.id.action_vouncher -> {
+                            val intent = Intent(this@MainActivity, VoucherActivity::class.java).apply {
+                                putExtra("userId", currentUserId)
+                            }
+                            startActivity(intent)
+                            true
+                        }
                         else -> false
                     }
                 }
