@@ -62,13 +62,16 @@ class RegisterActivity : AppCompatActivity() {
                 if (response.isSuccessful) {
                     val res = response.body()
                     if (res?.status == "success") {
-                        Toast.makeText(this@RegisterActivity, "Đăng ký thành công! Hãy đăng nhập.", Toast.LENGTH_SHORT).show()
-                        finish() // Quay về màn hình Login
+                        Toast.makeText(this@RegisterActivity, "Đã gửi mã xác thực về email!", Toast.LENGTH_SHORT).show()
+                        val intent = Intent(this@RegisterActivity, VerifyOtpActivity::class.java).apply {
+                            putExtra("EMAIL", email)
+                        }
+                        startActivity(intent)
+                        finish()
                     } else {
                         Toast.makeText(this@RegisterActivity, res?.message ?: "Đăng ký thất bại", Toast.LENGTH_SHORT).show()
                     }
                 } else {
-                    // Đọc lỗi chi tiết từ server trả về để dễ debug
                     try {
                         val errorMsg = response.errorBody()?.string() ?: "Lỗi server"
                         Toast.makeText(this@RegisterActivity, "Lỗi: $errorMsg", Toast.LENGTH_LONG).show()
