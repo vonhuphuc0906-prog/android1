@@ -54,4 +54,32 @@
     <string name="food_order_button">Đặt</string>
     <string name="food_default_quantity">1</string>
     <string name="food_image_description">Ảnh món ăn</string>
+
+    <string name="streak_status">🔥 Chuỗi hiện tại: %1$d / 7 ngày</string>
+    <string name="checked_in_today">✓ Đã điểm danh hôm nay (+%1$d điểm)</string>
+    <string name="check_in_day">Điểm danh ngày %1$d (+%2$d điểm VIP)</string>
+    <string name="voucher_ready_desc">Bạn đã điểm danh đủ 7 ngày. Nhận ngay!</string>
+    <string name="claim_voucher_percent">Nhận voucher giảm %1$d%%</string>
+    <string name="voucher_not_ready_desc">Điểm danh đủ 7 ngày liên tiếp để mở khóa</string>
+    <string name="voucher_days_left">Còn %1$d ngày nữa</string>
+    <string name="my_vouchers_summary">🎁 Voucher của bạn: %1$s</string>
+    <string name="check_in_success_toast">🎉 Ngày %1$d: +%2$d điểm VIP!%3$s</string>
+    <string name="reach_seven_days_note">\u0020Đủ 7 ngày, nhận voucher nhé!</string>
+    <string name="voucher_claimed_toast">🎟️ Đã nhận voucher giảm %1$d%%!</string>
+    <string name="close_button">Đóng</string>
+    <string name="selected_voucher_label">Đã chọn: %1$s (%2$s)</string>
+    <string name="no_voucher_selected">Chưa chọn voucher nào</string>
+    <string name="select_voucher_first">Vui lòng chọn một voucher trước!</string>
+    <string name="applied_voucher_toast">Đã áp dụng %1$s</string>
+    <string name="voucher_item_title">%1$s - %2$s</string>
+
+    <string name="daily_reward_title">Điểm danh nhận thưởng</string>
+    <string name="voucher_35_title">🎟️ Voucher giảm 35%%</string>
+    <string name="mystery_box_button">🎁 Mở hộp quà may mắn</string>
+    <string name="mystery_box_title">🎁 Hộp quà may mắn</string>
+    <string name="mystery_box_desc">Mở hộp quà để nhận voucher giảm giá ngẫu nhiên!</string>
+    <string name="mystery_box_open">Mở hộp quà</string>
+    <string name="mystery_box_back">Quay lại</string>
+    <string name="mystery_box_opening">Đang mở quà...</string>
+    <string name="mystery_box_opened_today">Đã mở hôm nay</string>
 </resources>
