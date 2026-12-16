@@ -55,7 +55,6 @@ class LoginActivity : AppCompatActivity() {
     private fun performLogin(email: String, pass: String) {
         val request = LoginRequest(email, pass)
 
-        // Gọi API thông qua Retrofit Client
         RetrofitClient.instance.login(request).enqueue(object : Callback<ApiResponse> {
             override fun onResponse(call: Call<ApiResponse>, response: Response<ApiResponse>) {
                 if (response.isSuccessful) {
@@ -72,8 +71,7 @@ class LoginActivity : AppCompatActivity() {
                             return
                         }
 
-                        // 🌟 Lưu id user đang đăng nhập.
-                        // Tên file "UserPrefs" và key "USER_ID" phải khớp với MainActivity.
+                        // Lưu id user đang đăng nhập
                         getSharedPreferences("UserPrefs", MODE_PRIVATE).edit()
                             .putInt("USER_ID", user.id)
                             .apply()
@@ -84,12 +82,14 @@ class LoginActivity : AppCompatActivity() {
                             Toast.LENGTH_SHORT
                         ).show()
 
-                        // Chuyển sang màn hình chính MainActivity
-                        val intent = Intent(this@LoginActivity, MainActivity::class.java).apply {
+                        // 👉 Mở hộp quà trước khi vào MainActivity
+                        val intent = Intent(this@LoginActivity, MysteryBoxActivity::class.java).apply {
                             putExtra("USER_ID", user.id)
+                            putExtra("userId", user.id)
+                            putExtra("FROM_LOGIN", true)
                         }
                         startActivity(intent)
-                        finish() // Đóng màn hình login để không quay lại được bằng nút Back
+                        finish()
                     } else {
                         Toast.makeText(
                             this@LoginActivity,
@@ -97,6 +97,13 @@ class LoginActivity : AppCompatActivity() {
                             Toast.LENGTH_SHORT
                         ).show()
                     }
+                } else if (response.code() == 403) {
+                    // Tài khoản chưa xác thực email -> mở màn nhập mã
+                    Toast.makeText(this@LoginActivity, "Tài khoản chưa xác thực email!", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this@LoginActivity, VerifyOtpActivity::class.java).apply {
+                        putExtra("EMAIL", email)
+                    }
+                    startActivity(intent)
                 } else {
                     Toast.makeText(this@LoginActivity, "Sai email hoặc mật khẩu!", Toast.LENGTH_SHORT).show()
                 }
