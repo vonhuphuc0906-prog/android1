@@ -75,7 +75,9 @@
                 app:backgroundTint="@color/brand"
                 app:cornerRadius="14dp" />
 
-            <TextView
+           
+            
+         <TextView
                 android:id="@+id/tvClearVoucher"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
