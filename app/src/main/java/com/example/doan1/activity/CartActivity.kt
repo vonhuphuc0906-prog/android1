@@ -34,17 +34,12 @@ class CartActivity : AppCompatActivity() {
     private lateinit var radioCash: RadioButton
     private lateinit var radioQR: RadioButton
     private lateinit var layoutQR: LinearLayout
-
     private lateinit var btnChooseVoucher: MaterialButton
     private lateinit var tvDiscount: TextView
 
     private var currentUserId: Int = 1
-
-    // Voucher đang chọn
     private var selectedVoucherCode: String? = null
     private var selectedVoucherPercent: Int = 0
-
-    // Tổng tiền gốc (chưa giảm)
     private var subtotalAmount: Double = 0.0
 
     companion object {
@@ -55,7 +50,7 @@ class CartActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_cart)
 
-        currentUserId = intent.getIntExtra("USER_ID", 1)
+        currentUserId = intent.getIntExtra("USER_ID", intent.getIntExtra("userId", 1))
 
         recyclerViewCart = findViewById(R.id.recyclerViewCart)
         tvTotalPrice = findViewById(R.id.tvTotalPrice)
@@ -114,11 +109,7 @@ class CartActivity : AppCompatActivity() {
             val code = data?.getStringExtra("voucher_code")
             if (!code.isNullOrEmpty()) {
                 selectedVoucherCode = code
-                selectedVoucherPercent = when (code.uppercase()) {
-                    "GIAM35" -> 35
-                    "GIAM10" -> 10
-                    else -> 0
-                }
+                selectedVoucherPercent = parseVoucherPercent(code)
                 updateTotalPriceUI()
                 Toast.makeText(
                     this,
@@ -126,6 +117,19 @@ class CartActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT
                 ).show()
             }
+        }
+    }
+
+    /**
+     * FIX: Hàm parse % từ mã voucher.
+     * Hỗ trợ: GIAM10 -> 10, GIAM35 -> 35, BOX5 -> 5, BOX20 -> 20, ...
+     */
+    private fun parseVoucherPercent(code: String): Int {
+        val upper = code.uppercase()
+        return when {
+            upper.startsWith("GIAM") -> upper.removePrefix("GIAM").toIntOrNull() ?: 0
+            upper.startsWith("BOX") -> upper.removePrefix("BOX").toIntOrNull() ?: 0
+            else -> 0
         }
     }
 
@@ -141,7 +145,6 @@ class CartActivity : AppCompatActivity() {
                     }
                     subtotalAmount = total
 
-                    // Nếu giỏ trống thì bỏ chọn voucher
                     if (cartList.isEmpty()) {
                         selectedVoucherCode = null
                         selectedVoucherPercent = 0
