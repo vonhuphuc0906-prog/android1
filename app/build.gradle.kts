@@ -49,4 +49,6 @@ dependencies {
     implementation("com.google.android.gms:play-services-location:21.3.0")
     // --- THÊM DÒNG NÀY ĐỂ LOAD ẢNH VỚI GLIDE ---
     implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
 }
