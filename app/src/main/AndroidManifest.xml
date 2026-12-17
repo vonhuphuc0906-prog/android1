@@ -31,7 +31,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
+        <!-- otp -->
+        <activity
+            android:name=".activity.VerifyOtpActivity"
+            android:exported="false" />
         <!-- Màn hình Đăng ký -->
         <activity
             android:name=".activity.RegisterActivity"
@@ -63,6 +66,14 @@
             android:exported="false" />
         <activity
             android:name=".activity.SearchActivity"
+            android:exported="false" />
+        <activity android:name=".activity.VoucherActivity" />
+
+        <activity
+            android:name=".activity.MysteryBoxActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ForgotPasswordActivity"
             android:exported="false" />
     </application>
 
