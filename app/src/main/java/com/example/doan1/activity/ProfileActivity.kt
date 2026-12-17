@@ -24,7 +24,7 @@ class ProfileActivity : AppCompatActivity() {
     private lateinit var edtBirthday: EditText
     private lateinit var btnSaveProfile: Button
     private lateinit var btnLogout: Button
-    private lateinit var btnBack: TextView // MaterialButton cũng là TextView nên vẫn khớp với XML mới
+    private lateinit var btnBack: TextView
 
     private var currentUserId: Int = -1
 
@@ -32,7 +32,6 @@ class ProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile)
 
-        // Ánh xạ các View
         edtFullname = findViewById(R.id.edtFullname)
         edtPhone = findViewById(R.id.edtPhone)
         edtAddress = findViewById(R.id.edtAddress)
@@ -41,38 +40,27 @@ class ProfileActivity : AppCompatActivity() {
         btnLogout = findViewById(R.id.btnLogout)
         btnBack = findViewById(R.id.btnBack)
 
-        // Nhận ID truyền sang; nếu không có thì lấy id đã lưu lúc đăng nhập
         currentUserId = intent.getIntExtra("USER_ID", -1)
         if (currentUserId == -1) {
             currentUserId = getSharedPreferences("UserPrefs", MODE_PRIVATE).getInt("USER_ID", -1)
         }
         if (currentUserId == -1) {
-            // Không biết đang là user nào -> bắt đăng nhập lại
             logout()
             return
         }
 
-        // Load thông tin cũ lên form
         loadUserProfile()
 
-        // Sự kiện nút Quay lại
-        btnBack.setOnClickListener {
-            finish()
-        }
-
-        // Sự kiện bấm nút lưu
-        btnSaveProfile.setOnClickListener {
-            updateProfile()
-        }
-
-        // Sự kiện bấm nút Đăng xuất
-        btnLogout.setOnClickListener {
-            logout()
-        }
+        btnBack.setOnClickListener { finish() }
+        btnSaveProfile.setOnClickListener { updateProfile() }
+        btnLogout.setOnClickListener { logout() }
     }
 
-    // Xoá id đã lưu, quay về màn hình đăng nhập và xoá hết các màn hình cũ khỏi stack
     private fun logout() {
+        // Xóa lịch sử thông báo của user hiện tại trước khi đăng xuất
+        if (currentUserId != -1) {
+            NotificationHelper.clearHistory(this, currentUserId)
+        }
         getSharedPreferences("UserPrefs", MODE_PRIVATE).edit().clear().apply()
 
         val intent = Intent(this, LoginActivity::class.java).apply {
