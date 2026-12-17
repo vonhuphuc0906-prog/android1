@@ -21,6 +21,7 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var edtPassword: EditText
     private lateinit var btnLogin: Button
     private lateinit var txtRegister: TextView
+    private lateinit var txtForgot: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,8 +32,9 @@ class LoginActivity : AppCompatActivity() {
         edtPassword = findViewById(R.id.edtPassword)
         btnLogin = findViewById(R.id.btnLogin)
         txtRegister = findViewById(R.id.txtRegister)
+        txtForgot = findViewById(R.id.txtForgot)
 
-        // Xử lý sự kiện bấm nút Đăng nhập
+        // Đăng nhập
         btnLogin.setOnClickListener {
             val email = edtEmail.text.toString().trim()
             val password = edtPassword.text.toString().trim()
@@ -45,9 +47,16 @@ class LoginActivity : AppCompatActivity() {
             performLogin(email, password)
         }
 
-        // Chuyển sang màn hình Đăng ký nếu chưa có tài khoản
+        // Chuyển sang màn hình Đăng ký
         txtRegister.setOnClickListener {
-            val intent = Intent(this, RegisterActivity::class.java)
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+
+        // Quên mật khẩu: điền sẵn email nếu đã gõ
+        txtForgot.setOnClickListener {
+            val intent = Intent(this, ForgotPasswordActivity::class.java).apply {
+                putExtra("EMAIL", edtEmail.text.toString().trim())
+            }
             startActivity(intent)
         }
     }
@@ -82,7 +91,7 @@ class LoginActivity : AppCompatActivity() {
                             Toast.LENGTH_SHORT
                         ).show()
 
-                        // 👉 Mở hộp quà trước khi vào MainActivity
+                        // Mở hộp quà trước khi vào MainActivity
                         val intent = Intent(this@LoginActivity, MysteryBoxActivity::class.java).apply {
                             putExtra("USER_ID", user.id)
                             putExtra("userId", user.id)
