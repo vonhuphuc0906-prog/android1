@@ -35,7 +35,6 @@ class MainActivity : AppCompatActivity() {
     private var showingFavorites = false
     private var sortMode = 2 // 0: thấp->cao, 1: cao->thấp, 2: mặc định
 
-    // Xin quyền thông báo (Android 13+)
     private val notifPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (!granted) {
@@ -56,7 +55,6 @@ class MainActivity : AppCompatActivity() {
 
         recyclerViewFoods.layoutManager = LinearLayoutManager(this)
 
-        // Thông báo: tạo channel + xin quyền ngay khi vào app
         NotificationHelper.createChannel(this)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !NotificationHelper.hasPermission(this)) {
             notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -65,7 +63,6 @@ class MainActivity : AppCompatActivity() {
         loadFoodsFromApi()
         setupMoreMenu()
 
-        // Đang xem yêu thích mà bấm Back thì về toàn bộ món
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (showingFavorites) {
@@ -110,13 +107,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Quay lại từ trang khác: cập nhật lại màu tim
     override fun onResume() {
         super.onResume()
         if (allFoods.isNotEmpty()) refreshList()
     }
 
-    // ===== MENU 3 CHẤM =====
     private fun setupMoreMenu() {
         btnMore.setOnClickListener { view ->
             PopupMenu(this, view).apply {
@@ -147,7 +142,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // 1. Bản đồ
     private fun openMap() {
         val intent = Intent(this, MapActivity::class.java).apply {
             putExtra("LAT", 10.774731877180198)
@@ -156,7 +150,6 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    // 2. Tìm kiếm đồ ăn
     private fun openSearch() {
         val intent = Intent(this, SearchActivity::class.java).apply {
             putExtra("USER_ID", currentUserId)
@@ -164,7 +157,6 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    // 3. Sắp xếp theo giá
     private fun showSortDialog() {
         if (allFoods.isEmpty()) {
             Toast.makeText(this, "Chưa có danh sách món để sắp xếp", Toast.LENGTH_SHORT).show()
@@ -182,9 +174,9 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    // 4. Thông báo đặt hàng: xem danh sách thông báo gần đây
+    // FIX: truyền currentUserId vào getHistory và clearHistory
     private fun showNotificationHistory() {
-        val history = NotificationHelper.getHistory(this)
+        val history = NotificationHelper.getHistory(this, currentUserId)
 
         if (history.isEmpty()) {
             AlertDialog.Builder(this)
@@ -200,13 +192,12 @@ class MainActivity : AppCompatActivity() {
             .setItems(history.toTypedArray(), null)
             .setPositiveButton("Đóng", null)
             .setNegativeButton("Xóa tất cả") { _, _ ->
-                NotificationHelper.clearHistory(this)
+                NotificationHelper.clearHistory(this, currentUserId)
                 Toast.makeText(this, "Đã xóa thông báo", Toast.LENGTH_SHORT).show()
             }
             .show()
     }
 
-    // 5. Yêu thích: bấm để xem món yêu thích, bấm lần nữa để xem tất cả
     private fun toggleFavoritesView() {
         if (showingFavorites) {
             showingFavorites = false
@@ -226,7 +217,6 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this, "Món yêu thích (bấm Yêu thích lần nữa để xem tất cả)", Toast.LENGTH_SHORT).show()
     }
 
-    // ===== HIỂN THỊ DANH SÁCH =====
     private fun refreshList() {
         var list = allFoods
         if (showingFavorites) {
@@ -255,7 +245,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ===== API =====
     private fun loadFoodsFromApi() {
         RetrofitClient.instance.getFoods().enqueue(object : Callback<FoodResponse> {
             override fun onResponse(call: Call<FoodResponse>, response: Response<FoodResponse>) {
@@ -288,8 +277,8 @@ class MainActivity : AppCompatActivity() {
                     if (res?.status == "success") {
                         val msg = "Đã thêm $quantity phần '$foodName' vào giỏ hàng"
                         Toast.makeText(this@MainActivity, "$msg!", Toast.LENGTH_SHORT).show()
-                        // Thông báo trên thanh trạng thái + lưu lịch sử
-                        NotificationHelper.notify(this@MainActivity, "Giỏ hàng", msg)
+                        // FIX: truyền currentUserId vào notify
+                        NotificationHelper.notify(this@MainActivity, currentUserId, "Giỏ hàng", msg)
                     } else {
                         Toast.makeText(this@MainActivity, "Lỗi: ${res?.message}", Toast.LENGTH_SHORT).show()
                     }
