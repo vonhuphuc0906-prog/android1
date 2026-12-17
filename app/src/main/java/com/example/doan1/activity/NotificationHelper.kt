@@ -18,11 +18,12 @@ import java.util.Date
 import java.util.Locale
 
 object NotificationHelper {
-    // Id channel mới để áp dụng mức HIGH (channel cũ không đổi được mức độ)
     private const val CHANNEL_ID = "food_notify_high"
     private const val PREF = "NotifHistory"
-    private const val KEY = "LIST"
     private const val MAX_ITEMS = 30
+
+    // Key riêng cho từng user
+    private fun keyFor(userId: Int): String = "LIST_$userId"
 
     fun createChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -42,15 +43,15 @@ object NotificationHelper {
                 PackageManager.PERMISSION_GRANTED
     }
 
-    // Lưu vào lịch sử và hiện thông báo dạng banner (nếu có quyền)
     @SuppressLint("MissingPermission")
-    fun notify(context: Context, title: String, message: String) {
-        saveHistory(context, message)
+    fun notify(context: Context, userId: Int, title: String, message: String) {
+        saveHistory(context, userId, message)
 
         if (!hasPermission(context)) return
 
         val openIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra("USER_ID", userId)
         }
         val pendingIntent = PendingIntent.getActivity(
             context, 0, openIntent,
@@ -72,25 +73,25 @@ object NotificationHelper {
             .notify((System.currentTimeMillis() % 100000).toInt(), notification)
     }
 
-    private fun saveHistory(context: Context, message: String) {
-val time = SimpleDateFormat("HH:mm dd/MM", Locale.getDefault()).format(Date())
-        val list = getHistory(context).toMutableList()
+    private fun saveHistory(context: Context, userId: Int, message: String) {
+        val time = SimpleDateFormat("HH:mm dd/MM", Locale.getDefault()).format(Date())
+        val list = getHistory(context, userId).toMutableList()
         list.add(0, "$time  -  $message")
         val trimmed = list.take(MAX_ITEMS)
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit {
-            putString(KEY, trimmed.joinToString("\n"))
+            putString(keyFor(userId), trimmed.joinToString("\n"))
         }
     }
 
-    fun getHistory(context: Context): List<String> {
+    fun getHistory(context: Context, userId: Int): List<String> {
         val raw = context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
-            .getString(KEY, "").orEmpty()
+            .getString(keyFor(userId), "").orEmpty()
         return if (raw.isBlank()) emptyList() else raw.split("\n")
     }
 
-    fun clearHistory(context: Context) {
+    fun clearHistory(context: Context, userId: Int) {
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit {
-            remove(KEY)
+            remove(keyFor(userId))
         }
     }
 }
