@@ -120,10 +120,6 @@ class CartActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * FIX: Hàm parse % từ mã voucher.
-     * Hỗ trợ: GIAM10 -> 10, GIAM35 -> 35, BOX5 -> 5, BOX20 -> 20, ...
-     */
     private fun parseVoucherPercent(code: String): Int {
         val upper = code.uppercase()
         return when {
@@ -205,6 +201,12 @@ class CartActivity : AppCompatActivity() {
         RetrofitClient.instance.checkoutCart(request).enqueue(object : Callback<ApiResponse> {
             override fun onResponse(call: Call<ApiResponse>, response: Response<ApiResponse>) {
                 if (response.isSuccessful && response.body()?.status == "success") {
+                    NotificationHelper.notify(
+                        this@CartActivity,
+                        currentUserId,
+                        "Đặt hàng thành công",
+                        "Đơn hàng của bạn đang được giao."
+                    )
                     Toast.makeText(
                         this@CartActivity,
                         "Đặt hàng thành công! Đơn hàng đang được giao.",
